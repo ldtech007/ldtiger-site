@@ -171,8 +171,8 @@ const PRODUCTS_ZH: Product[] = [
       '屏幕直尺与工程水印相机',
     ],
     screenshot: '/img/studfinder_screenshot.jpg',
-    primaryUrl: 'https://apps.apple.com/cn/app/id6832561749',
-    primaryLabel: 'App Store 查看',
+    primaryUrl: 'https://studfinder.ldtiger.com/',
+    primaryLabel: '访问产品官网',
     appStoreUrl: 'https://apps.apple.com/cn/app/id6832561749',
     legalLinks: [
       { label: '隐私政策', href: '/studfinder_privacy-policy.html' },
@@ -349,8 +349,8 @@ const PRODUCTS_EN: Product[] = [
       'On-screen ruler & field-note camera',
     ],
     screenshot: '/img/studfinder_screenshot.jpg',
-    primaryUrl: 'https://apps.apple.com/us/app/id6832561749',
-    primaryLabel: 'View on App Store',
+    primaryUrl: 'https://studfinder.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
     appStoreUrl: 'https://apps.apple.com/us/app/id6832561749',
     legalLinks: [
       { label: 'Privacy Policy', href: '/studfinder_privacy-policy.html' },
