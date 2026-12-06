@@ -28,17 +28,7 @@ jobs:
       - name: Deploy dist/ to VPS via rsync
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: >-
-            -avzr --delete
-            --exclude='tmirror.p12'
-            --exclude='pages/'
-            --exclude='blog/'
-            --exclude='assets/'
-            --exclude='subtitle_*'
-            --exclude='studfinder_*'
-            --exclude='snapid_*'
-            --exclude='shrinkkit_*'
-            --exclude='mirror_*'
+          switches: -avzr --delete --exclude='tmirror.p12'
           path: dist/
           remote_path: /var/www/ldtiger.com/
           remote_host: ${{ secrets.VPS_HOST }}
