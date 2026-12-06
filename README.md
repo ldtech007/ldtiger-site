@@ -13,7 +13,7 @@ npm run preview  # 本地预览构建结果
 
 ## 自动部署（GitHub Actions → 腾讯云 VPS）
 
-推送到 `main` 分支后，[.github/workflows/deploy.yml](.github/workflows/deploy.yml) 会自动构建并将 `dist/` 增量同步到 VPS 的 `/var/www/ldtiger.com/`。
+推送到 `main` 分支后，[.github/workflows/deploy.yml](.github/workflows/deploy.yml) 会自动构建并将 `dist/` 增量同步到 VPS 的 `/var/www/dtiger.com/`。
 
 ### 需在 GitHub 仓库配置的 Secrets
 在 `Settings → Secrets and variables → Actions` 中添加：
