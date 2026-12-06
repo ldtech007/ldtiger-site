@@ -1,0 +1,26 @@
+# 溜达虎科技 (Liudahu Tech)
+
+> 溜达虎科技（深圳）有限公司（Liudahu Technology (Shenzhen) Co., Ltd.）官方网站。专注于跨平台效率工具与智能应用研发，产品覆盖 macOS、iOS 与 Web，全部由小团队独立开发与维护。
+
+## Products
+
+- [FinderX](https://finderx.ldtiger.com/): macOS Finder 右键菜单增强工具——新建文件、打开终端、复制路径等。App Store: https://apps.apple.com/us/app/finderx-create-new-file/id6761462916
+- [AirPlayX（投屏了么）](https://airplayx.ldtiger.com/): iPhone 屏幕镜像与浏览器投屏，兼容浏览器即可接收。App Store: https://apps.apple.com/us/app/screen-mirroring-browser-cast/id6761013060
+- [随译 SubLive](https://sublive.ldtiger.com/): 实时视频双语字幕与离线翻译，语音识别与翻译全部在 iPhone 本地运行。App Store: https://apps.apple.com/us/app/sublive-live-video-subtitles/id6836255871
+- [TMirror](https://tmirror.ldtiger.com/): 把 iPhone 画面投到特斯拉车载浏览器，行车可共享导航，停车可看视频。App Store: https://apps.apple.com/us/app/tmirror-tesla-screen-mirror/id6764506782
+- [ShrinkKit](https://shrinkkit.ldtiger.com/): 本地视频与照片压缩工具，端侧处理不上传。App Store: https://apps.apple.com/us/app/shrinkkit-video-compressor/id6839039627
+- [随拍证件照 SnapID](https://snapid.ldtiger.com/): 护照与各类证件照制作，270+ 规格模板。App Store: https://apps.apple.com/us/app/snapid-passport-photo-id/id6838270628
+- [StudFinder](https://studfinder.ldtiger.com/): 磁场探测、双轴水平仪、屏幕尺与水印相机四合一工具箱。App Store: https://apps.apple.com/us/app/stud-finder-metal-wall-scan/id6832561749
+- [字幕工具站](https://tools.ldtiger.com/): 免费在线字幕工具——SRT/VTT/ASS 格式互转、字幕拆分合并、双语字幕合并，浏览器本地处理不上传。
+
+## Company
+
+- [关于我们](https://www.ldtiger.com/about/)
+- [产品矩阵](https://www.ldtiger.com/products/)
+- [支持与联系](https://www.ldtiger.com/support/)
+- [English site](https://www.ldtiger.com/en/)
+- GitHub: https://github.com/ldtech007
+
+## Knowledge base
+
+- [算法与面试知识库](https://www.ldtiger.com/pages/3544a3/): 100+ 篇算法题解与面试准备文章（数据结构、链表、动态规划等），入口页为《怎样准备面试中的手写算法》。
