@@ -53,6 +53,23 @@ const navItems = [
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={`https://www.ldtiger.com${currentPath}`} />
     <link rel="icon" href="/img/favicon.ico" />
+    <script is:inline define:vars={{ lang, enPath }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ldtiger_lang');
+          if (saved === 'en' && lang === 'zh') {
+            window.location.replace(enPath);
+            return;
+          }
+          if (!saved && lang === 'zh') {
+            var sysLang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+            if (sysLang && !sysLang.startsWith('zh')) {
+              window.location.replace(enPath);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script is:inline>
       var _hmt = _hmt || [];
       (function () {
@@ -89,7 +106,9 @@ const navItems = [
 
         <div class="flex items-center gap-2.5">
           <a
+            id="lang-switch-btn"
             href={switchHref}
+            data-target-lang={lang === 'en' ? 'zh' : 'en'}
             title={t.nav.switchTitle}
             class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-600 transition-colors"
           >
@@ -180,6 +199,14 @@ const navItems = [
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+
+      const langBtn = document.getElementById('lang-switch-btn');
+      langBtn?.addEventListener('click', () => {
+        try {
+          const target = langBtn.getAttribute('data-target-lang');
+          if (target) localStorage.setItem('ldtiger_lang', target);
+        } catch (e) {}
+      });
     </script>
   </body>
 </html>
