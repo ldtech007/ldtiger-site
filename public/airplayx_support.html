@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirPlayX Support / 技术支持</title>
+    <style>
+        :root {
+            --primary-bg: #0f172a;
+            --secondary-bg: #1e293b;
+            --accent-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-bg), var(--secondary-bg));
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        button:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        button.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .faq-item p {
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .contact-email {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+
+        .contact-email:hover {
+            border-bottom: 1px solid var(--accent-blue);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 2rem 0;
+        }
+
+        /* Lang classes */
+        .en, .cn {
+            display: none;
+        }
+
+        body.lang-en .en { display: block; }
+        body.lang-cn .cn { display: block; }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .logo { font-size: 2.5rem; }
+        }
+
+        /* Decorative Background Orbs */
+        .orb {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .orb-1 { top: -10%; left: -10%; background: #3b82f6; }
+        .orb-2 { bottom: -10%; right: -10%; background: #8b5cf6; }
+    </style>
+</head>
+<body class="lang-cn">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">AirPlayX</div>
+            <p class="en">Commercial-Grade Screen Mirroring & Casting</p>
+            <p class="cn">商业级屏幕镜像与流媒体投射</p>
+        </header>
+
+        <div class="lang-switch">
+            <button id="btn-cn" class="active" onclick="setLang('cn')">简体中文</button>
+            <button id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+
+        <div class="card">
+            <h2 class="cn">联系我们</h2>
+            <h2 class="en">Contact Us</h2>
+            <p class="cn">如果您在使用 AirPlayX 过程中遇到任何问题，或有任何建议，欢迎随时通过邮件与我们联系：</p>
+            <p class="en">If you encounter any issues while using AirPlayX or have any suggestions, please feel free to contact us via email:</p>
+            <a href="mailto:523939755@qq.com" class="contact-email">523939755@qq.com</a>
+        </div>
+
+        <div class="card">
+            <h2 class="cn">常见问题 (FAQ)</h2>
+            <h2 class="en">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3 class="cn">1. 如何将手机投屏到电脑？</h3>
+                <h3 class="en">1. How to cast my phone to a computer?</h3>
+                <p class="cn">确保手机和电脑连接在同一个 Wi-Fi 网络下。使用电脑浏览器扫描首页的二维码，或手动输入首页显示的 URL 地址即可。</p>
+                <p class="en">Ensure both devices are on the same Wi-Fi network. Scan the QR code or enter the URL shown on the home screen into your computer's browser.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">2. 为什么连接失败？</h3>
+                <h3 class="en">2. Why is the connection failing?</h3>
+                <p class="cn">1. 确保手机和电脑连接在同一个 Wi-Fi 网络下；<br>2. 部分公司及公共网络可能会限制设备间的内部连接；<br>3. 如果环境复杂无法建立连接，建议尝试开启手机个人热点并让电脑连接，这种直连方式通常最为稳定。</p>
+                <p class="en">1. Ensure both devices are on the same Wi-Fi network;<br>2. Some corporate or public networks may block internal connections;<br>3. If you can't establish a connection, try turning on your Personal Hotspot and connecting your computer to it. This direct connection is usually very stable.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">3. 看到黑屏该怎么办？</h3>
+                <h3 class="en">3. I see a black screen, what should I do?</h3>
+                <p class="cn">1. 尝试刷新电脑浏览器页面；<br>2. 如果当前投影的是静态内容，可以尝试在手机上滑动或点击一下页面以激活画面；<br>3. 如果问题仍然存在，请在 App 中停止并重新开启投屏。</p>
+                <p class="en">1. Try refreshing the browser page on your computer;<br>2. If you are projecting static content, try scrolling or tapping on your phone to activate the display;<br>3. If the problem persists, stop and restart the mirroring session from the app.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">4. 投屏时支持音频吗？</h3>
+                <h3 class="en">4. Is audio supported during mirroring?</h3>
+                <p class="cn">是的，AirPlayX 支持高品质音频传输。请确保已开启“应用音频”选项，并调高电脑端的音量。</p>
+                <p class="en">Yes, AirPlayX supports high-quality audio streaming. Make sure the 'App Audio' toggle is enabled and your computer's volume is up.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">5. 性能低或延迟高？</h3>
+                <h3 class="en">5. Low performance or high latency?</h3>
+                <p class="cn">有线连接通常更稳定。如果使用 Wi-Fi，请尽量靠近路由器，并避免在网络负载过大时点击使用。</p>
+                <p class="en">Wired connections usually provide better stability. If using Wi-Fi, stay close to the router and avoid networks with heavy traffic.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">6. 视频音频卡顿怎么办？</h3>
+                <h3 class="en">6. What should I do if the audio or video is lagging?</h3>
+                <p class="cn">请确保您的网络有至少 3Mbps 的空闲带宽。同时建议靠近路由器，尽量避免隔墙投影，因为障碍物会导致信号衰减并大幅提高丢包率。</p>
+                <p class="en">Please ensure your network has at least 3Mbps of free bandwidth. We also recommend staying close to the router and avoiding walls between devices, as obstacles can cause signal degradation and high packet loss.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">7. 为什么在投影过程中不能熄灭屏幕？</h3>
+                <h3 class="en">7. Why can't I turn off the screen during mirroring or casting?</h3>
+                <p class="cn">为了保证数据的持续传输与采集，所有投影功能均需要 App 保持在活跃状态。熄灭屏幕会导致系统强制中断连接与媒体采集，请在投影期间保持手机常亮。</p>
+                <p class="en">To ensure continuous data transmission and capture, all casting features require the app to stay active. Turning off the screen will cause the system to interrupt the connection and media capture. Please keep your device's screen on during use.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">8. 哪些功能需要保持在控制页使用？</h3>
+                <h3 class="en">8. Which features must be used on the control page?</h3>
+                <p class="cn">相机镜像、视频/图片投影、以及文件投影功能需要保持在 App 前台（控制页）使用，以确保传输的稳定与同步。</p>
+                <p class="en">Camera Mirroring, Video/Photo Casting, and File Casting must be used while the app is in the foreground (on the control page) to ensure stable and synchronized transmission.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">9. 接收端支持哪些浏览器？</h3>
+                <h3 class="en">9. Which browsers are supported for receiving?</h3>
+                <p class="cn">我们推荐使用最新版本的 Chrome、Safari 或 Edge 浏览器。</p>
+                <p class="en">We recommend using modern versions of Chrome, Safari, or Edge.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">10. 支持几个浏览器同时访问？</h3>
+                <h3 class="en">10. How many browsers can access the stream at the same time?</h3>
+                <p class="cn">AirPlayX 支持多台设备同时通过浏览器访问并接收投射。但由于手机硬件编码和网络带宽限制，为了保证最佳的流畅度和低延迟，建议同时连接的浏览器数量不要超过 3 个。</p>
+                <p class="en">AirPlayX supports multiple devices accessing the stream simultaneously via their browsers. However, due to hardware encoding and network bandwidth limitations, we recommend connecting no more than 3 browsers at once to maintain optimal smoothness and low latency.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">11. 投屏时可以切换到其他 App 吗？</h3>
+                <h3 class="en">11. Can I use other apps while mirroring?</h3>
+                <p class="cn">可以！通过“屏幕录制/直播”功能，可以在使用其他 App 时进行全屏投屏。“投射”功能通常需要保持在 App 内。</p>
+                <p class="en">Yes! Use the 'Broadcast' feature to mirror your entire screen while using other apps. The 'Cast' feature requires staying in the app.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">12. 为什么投影某些 App（如视频网站）时画面是黑屏的？</h3>
+                <h3 class="en">12. Why is the screen black when casting certain apps (like video sites)?</h3>
+                <p class="cn">部分应用为了版权保护或安全性考虑，会通过系统强制屏蔽屏幕录制。这是 iOS 系统级的安全限制，AirPlayX 无法突破。</p>
+                <p class="en">Some apps block screen recording for copyright protection or security reasons. This is a system-level restriction in iOS that AirPlayX cannot bypass.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">13. 投影过程中切换了 Wi-Fi 怎么办？</h3>
+                <h3 class="en">13. What happens if I switch Wi-Fi during a session?</h3>
+                <p class="cn">切换网络会导致当前的连接中断。请确保手机和接收端重新连接到同一个 Wi-Fi 后，再次刷新浏览器页面开启。</p>
+                <p class="en">Switching networks will disconnect the current session. Please ensure both devices are reconnected to the same Wi-Fi, then refresh the browser page to restart.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">14. 画面投过去了，但声音还是在手机上播放？</h3>
+                <h3 class="en">14. The video is casting, but the audio is still playing on my phone?</h3>
+                <p class="cn">在投屏成功后，请检查屏幕镜像控制页面的“音频”开关是否已开启。同时确认您的手机未处于静音模式，且已授予 App 相应的音频采集权限。</p>
+                <p class="en">Please check if the 'Audio' toggle on the screen mirroring control page is enabled after casting. Also, ensure your phone is not in silent mode and that you have granted the app permission for audio capture.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3 class="cn">15. 手机个人热点镜像耗流量吗？</h3>
+                <h3 class="en">15. Does personal hotspot mirroring consume data?</h3>
+                <p class="cn">镜像过程通过手机热点建立的本地局域网进行，仅消耗正常的系统联网流量（如背景同步等），不会产生额外的镜像数据流量。这种连接方式通常比外部 Wi-Fi 更加稳定。</p>
+                <p class="en">Mirroring is conducted via a local network established through the mobile hotspot. It only consumes normal system networking data (e.g., background sync) and does not generate additional mirroring data traffic. This connection is usually more stable than external Wi-Fi.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p class="cn">&copy; 2026 LDTech. 保留所有权利。</p>
+            <p class="en">&copy; 2026 LDTech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = 'lang-' + lang;
+            document.getElementById('btn-cn').classList.toggle('active', lang === 'cn');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        }
+    </script>
+</body>
+</html>

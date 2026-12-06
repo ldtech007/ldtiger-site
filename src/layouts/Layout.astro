@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '溜达虎科技 — 专注于跨平台效率工具与智能应用研发',
+  description = '溜达虎科技（深圳）有限公司官方网站，旗下涵盖 FinderX、AirPlayX、随译 SubLive、TMirror、ShrinkKit、SnapID、StudFinder、OneOffer 等产品。',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '产品矩阵', href: '/products/' },
+  { label: '技术专栏', href: '/pages/3544a3/' },
+  { label: '支持与条款', href: '/support/' },
+  { label: '关于公司', href: '/about/' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="溜达虎科技,FinderX,AirPlayX,SubLive,TMirror,ShrinkKit,SnapID,StudFinder,OneOffer" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="icon" href="/img/favicon.ico" />
+    <script is:inline>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement('script');
+        hm.src = 'https://hm.baidu.com/hm.js?f096099abe601a6a3cae415bbd7602f6';
+        var s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-bold text-slate-900 text-lg tracking-tight shrink-0">
+          <img src="/img/logo.png" alt="溜达虎科技" class="w-8 h-8 rounded-lg object-cover" />
+          <span>溜达虎科技</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+          {navItems.map((item) => {
+            const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class={active ? 'text-sky-600 font-semibold' : 'text-slate-600 hover:text-slate-900 transition-colors'}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="/support/"
+            class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors"
+          >
+            联系与支持
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="打开导航菜单"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm">
+        {navItems.map((item) => (
+          <a href={item.href} class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium">
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-100 text-sm">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 font-bold text-slate-900">
+              <img src="/img/logo.png" alt="溜达虎科技" class="w-6 h-6 rounded" />
+              <span>溜达虎科技（深圳）有限公司</span>
+            </div>
+            <p class="text-slate-500 text-xs leading-relaxed">
+              专注于 macOS / iOS 效率工具、音视频无线投屏、AI 实时字幕与开发者求职辅助产品研发。
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">网站导航</div>
+            <div class="grid grid-cols-2 gap-y-1.5 text-xs text-slate-600">
+              <a href="/products/" class="hover:text-sky-600">产品矩阵</a>
+              <a href="/support/" class="hover:text-sky-600">支持与法律条款</a>
+              <a href="/pages/3544a3/" class="hover:text-sky-600">算法最优解专栏</a>
+              <a href="/blog/" class="hover:text-sky-600">技术文章归档</a>
+              <a href="/about/" class="hover:text-sky-600">关于公司</a>
+              <a href="https://oneoffer.vip" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600">OneOffer</a>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">联系与开源</div>
+            <div class="text-xs text-slate-600 space-y-1.5">
+              <div>
+                支持邮箱：<a href="mailto:523939755@qq.com" class="text-sky-600 hover:underline">523939755@qq.com</a>
+              </div>
+              <div>
+                GitHub：<a href="https://github.com/ldtech007" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">github.com/ldtech007</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>Copyright © 2024-2026 溜达虎科技（深圳）有限公司</span>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-700">
+            粤ICP备2026070339号
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+    </script>
+  </body>
+</html>

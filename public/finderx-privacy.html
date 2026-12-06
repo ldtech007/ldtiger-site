@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinderX - Privacy Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007AFF;
+            --bg-color: #F5F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1D1D1F;
+            --text-secondary: #86868B;
+            --border-color: #E5E5E7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #000000;
+                --card-bg: #1C1C1E;
+                --text-main: #F5F5F7;
+                --text-secondary: #86868B;
+                --border-color: #38383A;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .lang-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-main);
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            background: var(--primary-color);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: white;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .zh { display: none; }
+        .en { display: block; }
+
+        body.lang-zh .zh { display: block; }
+        body.lang-zh .en { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://raw.githubusercontent.com/LDTiger/FinderX/main/FinderX/Assets.xcassets/AppIcon.appiconset/icon_128x128.png" alt="FinderX Logo" class="logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5995/5995470.png'">
+            <h1>FinderX</h1>
+        </header>
+
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+            <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+        </div>
+
+        <div class="section-card">
+            <div class="en">
+                <h2>Privacy Policy</h2>
+                <p>Last updated: April 2, 2026</p>
+                <p>FinderX is committed to protecting your privacy. This policy explains how we handle your information.</p>
+                
+                <h3>1. No Data Collection</h3>
+                <p>FinderX does <strong>not</strong> collect, store, or transmit any personal information, usage data, or file metadata. All application activity remains strictly local to your device.</p>
+                
+                <h3>2. Local File Processing</h3>
+                <p>All core functions, including copying/moving files, path generation, and shell script execution, are processed entirely on your machine. We do not have access to your files or their contents.</p>
+                
+                <h3>3. Security Scoped Access</h3>
+                <p>FinderX uses macOS Security-Scoped Bookmarks. This means the app can only access folders and files that you explicitly authorize through the standard system picker. You can revoke this access at any time from the app settings.</p>
+                
+                <h3>4. Payments and Subscriptions</h3>
+                <p>Pro membership purchases are handled exclusively through Apple's App Store. We do not collect or store your payment information. Please refer to Apple's Privacy Policy for details regarding payment data.</p>
+                
+                <h3>5. Third-Party Services</h3>
+                <p>The app does not use any third-party analytics, diagnostic, or advertising frameworks.</p>
+            </div>
+
+            <div class="zh">
+                <h2>隐私政策</h2>
+                <p>最后更新日期：2026年4月2日</p>
+                <p>FinderX 致力于保护您的隐私政策。本政策说明了我们如何处理您的信息。</p>
+                
+                <h3>1. 无数据采集</h3>
+                <p>FinderX <strong>不</strong> 收集、存储或传输任何个人信息、使用数据或文件元数据。所有应用活动严格保留在您的本地设备上。</p>
+                
+                <h3>2. 本地文件处理</h3>
+                <p>所有核心功能，包括复制/移动文件、路径生成和 Shell 脚本执行，完全在您的机器上处理。我们无法访问您的文件或其内容。</p>
+                
+                <h3>3. 安全范围访问</h3>
+                <p>FinderX 使用 macOS 安全范围内书签（Security-Scoped Bookmarks）。这意味着应用只能访问您通过标准系统选择器明确授权的文件夹和文件。您可以随时在应用设置中撤销此访问权限。</p>
+                
+                <h3>4. 支付与订阅</h3>
+                <p>Pro 会员购买完全通过 Apple 的 App Store 处理。我们不收集或存储您的支付信息。有关支付数据的详细信息，请参阅 Apple 的隐私政策。</p>
+                
+                <h3>5. 第三方服务</h3>
+                <p>本应用不使用任何第三方分析、诊断或广告框架。</p>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <div class="en">
+                <h3>Contact Us</h3>
+                <p>If you have any questions, please contact us at: <a href="mailto:523939755@qq.com">523939755@qq.com</a></p>
+            </div>
+            <div class="zh">
+                <h3>联系我们</h3>
+                <p>如果您有任何疑问，请联系我们：<a href="mailto:523939755@qq.com">523939755@qq.com</a></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 LDTech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            if (lang === 'zh') {
+                document.body.classList.add('lang-zh');
+                document.getElementById('btn-zh').classList.add('active');
+                document.getElementById('btn-en').classList.remove('active');
+            } else {
+                document.body.classList.remove('lang-zh');
+                document.getElementById('btn-en').classList.add('active');
+                document.getElementById('btn-zh').classList.remove('active');
+            }
+            localStorage.setItem('finderx_lang', lang);
+        }
+
+        // Auto-detect browser language
+        const savedLang = localStorage.getItem('finderx_lang');
+        const browserLang = navigator.language || navigator.userLanguage;
+        if (savedLang === 'zh' || (!savedLang && browserLang.startsWith('zh'))) {
+            setLang('zh');
+        } else {
+            setLang('en');
+        }
+    </script>
+</body>
+</html>

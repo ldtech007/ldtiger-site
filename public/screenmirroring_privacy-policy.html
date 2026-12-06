@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Screen Mirroring</title>
+    <style>
+        :root {
+            --primary-color: #11a8cd;
+            --text-color: #2c3e50;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --h-color: #1a202c;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: var(--h-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 4px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: var(--h-color);
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        h3 {
+            color: var(--h-color);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        p, li {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        strong {
+            color: var(--h-color);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            list-style-type: disc;
+            margin-bottom: 0.6rem;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 40px 0;
+        }
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .lang-switch button {
+            padding: 6px 15px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .lang-switch button:hover {
+            border-color: var(--primary-color);
+        }
+        .lang-switch button.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+        .en, .cn {
+            display: none;
+        }
+        body.lang-en .en { display: block; }
+        body.lang-cn .cn { display: block; }
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #718096;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="lang-cn">
+    <div class="container">
+        <div class="lang-switch">
+            <button id="btn-cn" class="active" onclick="setLang('cn')">简体中文</button>
+            <button id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+
+        <div class="cn">
+            <h1>“投屏了么” 隐私政策</h1>
+            <p><strong>最后更新日期：2026年3月22日</strong></p>
+            <p>LDTech（“我们”）致力于保护您的隐私。本隐私政策旨在向您说明我们的移动应用程序 投屏了么（“本应用”）如何处理您的信息。</p>
+            <h2>1. 我们收集的信息</h2>
+            <p><strong>投屏了么 不会收集、存储或传输您的任何个人身份信息。</strong> 本应用的所有功能均在本地运行或通过您的本地 Wi-Fi 网络进行通信。</p>
+            <h3>1.1 权限使用说明</h3>
+            <p>为了提供屏幕镜像和媒体投射功能，我们需要访问以下权限，但我们不会将这些数据发送到任何服务器：</p>
+            <ul>
+                <li><strong>本地网络 (Local Network)</strong>：用于在您的 Wi-Fi 网络中发现并连接到浏览器。</li>
+                <li><strong>摄像头 (Camera)</strong>：仅当您主动使用本应用的“相机投射”功能时使用，以便将您的实时视频流传输到接收端。</li>
+                <li><strong>麦克风 (Microphone)</strong>：仅在相机投射并且录像过程中采集音频流。</li>
+                <li><strong>相册/照片库 (Photo Library)</strong>：允许您选择本地存储的照片和视频并投射到大屏；同时用于保存您在本应用中拍摄的照片或录制的视频。</li>
+                <li><strong>屏幕录制 (Screen Recording)</strong>：这是屏幕镜像功能的核心，用于捕获您的 iOS 设备屏幕内容并实时传输到浏览器。</li>
+            </ul>
+            <h2>2. 数据的处理与传输</h2>
+            <ul>
+                <li><strong>实时流媒体</strong>：所有的音视频流（包括屏幕镜像和摄像机内容）均通过点对点（P2P）协议或在您的本地局域网内进行传输。数据不会经过我们的服务器，也不会被我们或任何第三方拦截。</li>
+                <li><strong>本地存储</strong>：本应用不设后端服务器，所有用户配置和通过本应用捕获的媒体文件均仅存储在您的设备本地。</li>
+            </ul>
+            <h2>3. 第三方服务</h2>
+            <p>本应用不集成任何第三方广告平台、数据分析工具或追踪 SDK。因此，您的使用行为不会被任何第三方收集或分析。</p>
+            <h2>4. 数据安全</h2>
+            <p>由于本应用不收集任何在线数据，您的数据安全性主要由您的本地设备安全和局域网环境决定。我们建议您在受信任的 Wi-Fi 网络下使用本应用。</p>
+            <h2>5. 儿童隐私</h2>
+            <p>本应用不收集任何信息，因此不会有意收集 13 岁以下儿童的任何个人信息。</p>
+            <h2>6. 政策变更</h2>
+            <p>我们保留随时更新本隐私政策的权利。任何更改都将显示在此页面上。继续使用本应用即表示您接受修订后的条款。</p>
+            <h2>7. 联系我们</h2>
+            <p>如果您对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+            <ul>
+                <li>开发者：LDTech</li>
+                <li>邮箱：<a href="mailto:523939755@qq.com">523939755@qq.com</a></li>
+            </ul>
+        </div>
+
+        <div class="en">
+            <h1>Screen Mirroring Privacy Policy</h1>
+            <p><strong>Last Updated: March 22, 2026</strong></p>
+            <p>LDTech ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy is intended to inform you of how our mobile application, Screen Mirroring (the "App"), handles your information.</p>
+            <h2>1. Information We Collect</h2>
+            <p><strong>Screen Mirroring does not collect, store, or transmit any of your personally identifiable information.</strong> All features of the App operate locally or communicate via your local Wi-Fi network.</p>
+            <h3>1.1 Permissions Usage</h3>
+            <p>In order to provide screen mirroring and media casting features, we need access to the following permissions, but we do not send this data to any servers:</p>
+            <ul>
+                <li><strong>Local Network</strong>: Used to discover and connect to browsers within your Wi-Fi network.</li>
+                <li><strong>Camera</strong>: Used only when you actively use the “Camera Casting” feature to stream your real-time video to a receiver.</li>
+                <li><strong>Microphone</strong>: Used only for capturing audio during camera casting and recording.</li>
+                <li><strong>Photo Library</strong>: Allows you to select locally stored photos and videos for casting; also used to save photos or videos you capture within the App.</li>
+                <li><strong>Screen Recording</strong>: The core of the screen mirroring feature, used to capture your iOS device screen content and stream it in real-time to a browser.</li>
+            </ul>
+            <h2>2. Data Processing and Transmission</h2>
+            <ul>
+                <li><strong>Real-time Streaming</strong>: All audio and video streams (including screen mirroring and camera content) are transmitted via point-to-point (P2P) protocols or within your local area network (LAN). Data does not pass through our servers and is not intercepted by us or any third party.</li>
+                <li><strong>Local Storage</strong>: The App has no back-end server. All user configurations and media files captured through the App are stored only on your local device.</li>
+            </ul>
+            <h2>3. Third-party Services</h2>
+            <p>The App does not integrate any third-party advertising platforms, data analytics tools, or tracking SDKs. Therefore, your usage behavior is not collected or analyzed by any third party.</p>
+            <h2>4. Data Security</h2>
+            <p>Since the App does not collect any online data, your data security primarily depends on your local device security and your LAN environment. We recommend using the App on trusted Wi-Fi networks.</p>
+            <h2>5. Children’s Privacy</h2>
+            <p>The App does not collect any information and therefore does not knowingly collect any personal information from children under the age of 13.</p>
+            <h2>6. Policy Changes</h2>
+            <p>We may update this Privacy Policy from time to time. Any changes will be communicated by updating this page with the new “Last Updated” date.</p>
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+            <ul>
+                <li>Developer: LDTech</li>
+                <li>Email: <a href="mailto:523939755@qq.com">523939755@qq.com</a></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 LDTech. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = 'lang-' + lang;
+            document.getElementById('btn-cn').className = lang === 'cn' ? 'active' : '';
+            document.getElementById('btn-en').className = lang === 'en' ? 'active' : '';
+        }
+    </script>
+</body>
+</html>

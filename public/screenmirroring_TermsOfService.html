@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Screen Mirroring</title>
+    <style>
+        :root {
+            --primary-color: #11a8cd;
+            --text-color: #2c3e50;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --h-color: #1a202c;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: var(--h-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 4px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: var(--h-color);
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        p, li {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        strong {
+            color: var(--h-color);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            list-style-type: disc;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 40px 0;
+        }
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .lang-switch button {
+            padding: 6px 15px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .lang-switch button:hover {
+            border-color: var(--primary-color);
+        }
+        .lang-switch button.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+        .en, .cn {
+            display: none;
+        }
+        body.lang-en .en { display: block; }
+        body.lang-cn .cn { display: block; }
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #718096;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="lang-cn">
+    <div class="container">
+        <div class="lang-switch">
+            <button id="btn-cn" class="active" onclick="setLang('cn')">简体中文</button>
+            <button id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+
+        <div class="cn">
+            <h1>“投屏了么” 服务条款</h1>
+            <p><strong>最后更新日期：2026年3月23日</strong></p>
+            <p>欢迎使用“投屏了么”（“本应用”）。本应用由 LDTech（“我们”）开发。在使用本应用之前，请仔细阅读以下服务条款。通过下载或使用本应用，即表示您同意接受本条款的约束。</p>
+            <h2>1. 许可授予</h2>
+            <p>我们授予您一项个人的、全球性的、不可转让且非独占的许可，允许您按照本条款规定在您的 iOS 设备上安装并使用本应用。</p>
+            <h2>2. 试用与内购 (7天试用 + 一次性买断)</h2>
+            <ul>
+                <li><strong>7天全功能试用</strong>：本应用提供从首次启动起计 7 天的免费全功能试用期。</li>
+                <li><strong>一次性买断</strong>：试用期结束后，本应用的核心功能将被锁定。您可以通过应用内购买（In-App Purchase）一次性支付费用来永久解锁所有 Pro 功能。</li>
+                <li><strong>无订阅费</strong>：这是一个一次性买断项目，不包含后续的持续订阅费用。</li>
+                <li><strong>购买恢复</strong>：如果您在更换设备或重装系统后需要恢复已购买的功能，请使用应用顶部的“恢复购买”按钮（需登录购买时的 Apple ID）。</li>
+            </ul>
+            <h2>3. 退款政策</h2>
+            <p>所有的应用内购买均由 Apple 负责处理。根据 Apple 的政策，一旦购买成功，通常不予退款。如需申请退款，请通过 Apple 的官方渠道 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 进行处理。</p>
+            <h2>4. 用户责任</h2>
+            <ul>
+                <li>您同意仅在法律允许的范围内使用本应用。</li>
+                <li>您不得对本应用进行反向工程、尝试提取源代码或进行任何非法篡改。</li>
+                <li>您对使用本应用进行投屏、镜像的内容负全部法律责任。</li>
+            </ul>
+            <h2>5. 免责声明</h2>
+            <p>本应用及其功能按“原样”提供。在法律允许的最大范围内，我们不保证本应用在所有网络环境下的 100% 稳定性，也不对因使用本应用而导致的任何直接或间接的设备损坏、数据丢失或业务中断负责。</p>
+            <h2>6. 隐私保护</h2>
+            <p>您的隐私对我们至关重要。关于我们如何处理您的数据，请参阅我们的 <a href="https://www.ldtiger.com/screenmirroring_privacy-policy.html">隐私政策</a>。</p>
+            <h2>7. 条款更新</h2>
+            <p>我们保留随时更新本条款的权利。任何更改都将显示在此页面上。继续使用本应用即表示您接受修订后的条款。</p>
+            <h2>8. 联系我们</h2>
+            <p>如果您有任何疑问，请联系：</p>
+            <ul>
+                <li>开发者：LDTech</li>
+                <li>邮箱：<a href="mailto:523939755@qq.com">523939755@qq.com</a></li>
+            </ul>
+        </div>
+
+        <div class="en">
+            <h1>Screen Mirroring Terms of Service</h1>
+            <p><strong>Last Updated: March 23, 2026</strong></p>
+            <p>Welcome to Screen Mirroring (“the App”). The App is developed by LDTech (“we,” “us,” or “our”). By downloading or using the App, you agree to be bound by these Terms of Service.</p>
+            <h2>1. License Grant</h2>
+            <p>We grant you a personal, worldwide, non-transferable, and non-exclusive license to use the App on your iOS devices in accordance with these Terms.</p>
+            <h2>2. Trial and In-App Purchase (7-Day Trial + One-Time Buyout)</h2>
+            <ul>
+                <li><strong>7-Day Full Feature Trial</strong>: The App provides a 7-day free trial of all features starting from the first launch.</li>
+                <li><strong>One-Time Buyout</strong>: Once the trial period expires, core features will be locked. You can permanently unlock all Pro features via a one-time in-app purchase.</li>
+                <li><strong>No Recurring Fees</strong>: This is a one-time payment; there are no ongoing subscription charges.</li>
+                <li><strong>Restore Purchase</strong>: If you need to restore your purchase on a new device or after reinstallation, please use the “Restore Purchase” button in the App (requires the Apple ID used for the original purchase).</li>
+            </ul>
+            <h2>3. Refund Policy</h2>
+            <p>All in-app purchases are processed by Apple. According to Apple’s policies, once a purchase is successful, it is generally non-refundable. To request a refund, please contact Apple support through <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+            <h2>4. User Responsibilities</h2>
+            <ul>
+                <li>You agree to use the App only as permitted by law.</li>
+                <li>You may not reverse engineer, attempt to extract the source code, or tamper with the App.</li>
+                <li>You are solely responsible for all content projected or mirrored using the App.</li>
+            </ul>
+            <h2>5. Disclaimer</h2>
+            <p>The App and its features are provided “as is.” To the maximum extent permitted by law, we do not guarantee 100% stability across all network environments and are not liable for any direct or indirect device damage, data loss, or business interruption resulting from the use of the App.</p>
+            <h2>6. Privacy</h2>
+            <p>Your privacy is important to us. Please see our <a href="https://www.ldtiger.com/screenmirroring_privacy-policy.html">Privacy Policy</a> for details on how we handle your data.</p>
+            <h2>7. Updates to Terms</h2>
+            <p>We reserve the right to update these Terms at any time. Any changes will be posted on this page. Your continued use of the App signifies your acceptance of the revised Terms.</p>
+            <h2>8. Contact Us</h2>
+            <p>If you have any questions, please contact:</p>
+            <ul>
+                <li>Developer: LDTech</li>
+                <li>Email: <a href="mailto:523939755@qq.com">523939755@qq.com</a></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 LDTech. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = 'lang-' + lang;
+            document.getElementById('btn-cn').className = lang === 'cn' ? 'active' : '';
+            document.getElementById('btn-en').className = lang === 'en' ? 'active' : '';
+        }
+    </script>
+</body>
+</html>

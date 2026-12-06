@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PRODUCTS } from '../data/products';
+
+const appsWithLegal = PRODUCTS.filter((p) => p.legalLinks.length > 0);
+---
+
+<Layout title="技术支持与法律合规中心 — 溜达虎科技">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl font-bold text-slate-900 tracking-tight">技术支持与法律合规中心</h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        集中提供溜达虎科技旗下各款 App Store 及桌面端应用的隐私政策、服务条款与用户技术支持入口。
+      </p>
+    </div>
+
+    <!-- Legal & Support Directory -->
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+        <h2 class="text-base font-semibold text-slate-900">各产品隐私政策、服务条款与支持页</h2>
+      </div>
+      <div class="divide-y divide-slate-100">
+        {appsWithLegal.map((app) => (
+          <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">{app.name}</div>
+              <div class="text-xs text-slate-500">{app.platform} · {app.tagline}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              {app.legalLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:border-sky-400 hover:text-sky-700 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contact Card -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-semibold text-slate-900">用户技术支持与反馈</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          如果您在使用 FinderX、AirPlayX、随译 SubLive、TMirror、ShrinkKit、SnapID 或 StudFinder 过程中遇到任何问题，或有功能建议与退款咨询，欢迎随时联系我们。
+        </p>
+        <div class="pt-1 text-sm">
+          官方支持邮箱：<a href="mailto:523939755@qq.com" class="font-mono text-sky-600 hover:underline">523939755@qq.com</a>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-semibold text-slate-900">开源与社区渠道</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          我们的部分产品落地页与算法开源项目托管在 GitHub，欢迎提交 Issue 或 Star 支持。
+        </p>
+        <div class="pt-1 text-sm">
+          GitHub 主页：<a href="https://github.com/ldtech007" target="_blank" rel="noopener noreferrer" class="font-mono text-sky-600 hover:underline">github.com/ldtech007</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

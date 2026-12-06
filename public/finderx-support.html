@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinderX - Technical Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007AFF;
+            --bg-color: #F5F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1D1D1F;
+            --text-secondary: #86868B;
+            --border-color: #E5E5E7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #000000;
+                --card-bg: #1C1C1E;
+                --text-main: #F5F5F7;
+                --text-secondary: #86868B;
+                --border-color: #38383A;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .lang-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 24px 0 12px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-main);
+            opacity: 0.9;
+        }
+
+        ul {
+            margin-bottom: 16px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            background: var(--primary-color);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: white;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .zh { display: none; }
+        .en { display: block; }
+
+        body.lang-zh .zh { display: block; }
+        body.lang-zh .en { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://raw.githubusercontent.com/LDTiger/FinderX/main/FinderX/Assets.xcassets/AppIcon.appiconset/icon_128x128.png" alt="FinderX Logo" class="logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5995/5995470.png'">
+            <h1>FinderX</h1>
+        </header>
+
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+            <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+        </div>
+
+        <div class="section-card">
+            <div class="en">
+                <h2>Technical Support</h2>
+                <p>Welcome to FinderX Support. We are here to help you get the most out of our tools.</p>
+                
+                <h3>Common Troubleshooting</h3>
+                <ul>
+                    <li><strong>Extension not showing?:</strong> Go to System Settings > General > Login Items & Extensions and ensure "FinderX" is enabled.</li>
+                    <li><strong>Permissions Issues:</strong> FinderX requires access to your folders. Ensure you have granted access in the app settings for the best experience.</li>
+                    <li><strong>Custom Commands:</strong> If a script fails, ensure it has the correct execution permissions (chmod +x) and uses valid macOS shell paths.</li>
+                </ul>
+                
+                <h3>Report a Bug</h3>
+                <p>Found something wrong? Please send us an email with a description of the issue, your macOS version, and steps to reproduce the bug.</p>
+
+                <h3>Feature Requests</h3>
+                <p>We love hearing from our users! If you have an idea for a new feature or improvement, don't hesitate to reach out.</p>
+            </div>
+
+            <div class="zh">
+                <h2>技术支持</h2>
+                <p>欢迎来到 FinderX 技术支持。我们致力于为您提供最佳的使用体验。</p>
+                
+                <h3>常见问题排查</h3>
+                <ul>
+                    <li><strong>扩展不显示？</strong> 请前往 系统设置 > 通用 > 登录项与扩展，确保已启用“FinderX”。</li>
+                    <li><strong>权限问题：</strong> FinderX 需要访问您的文件夹。请确保在应用设置中已授予必要的访问权限，以获得最佳体验。</li>
+                    <li><strong>自定义命令：</strong> 如果脚本运行失败，请确保脚本具有执行权限（chmod +x）并使用了正确的 macOS Shell 路径。</li>
+                </ul>
+                
+                <h3>报告错误</h3>
+                <p>发现了问题？请向我们发送邮件，并附上问题描述、您的 macOS 版本以及复现步骤。</p>
+
+                <h3>功能建议</h3>
+                <p>我们非常乐于听取用户的建议！如果您有任何新功能或改进的想法，请随时联系我们。</p>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <div class="en">
+                <h3>Get in Touch</h3>
+                <p>Email: <a href="mailto:523939755@qq.com">523939755@qq.com</a></p>
+                <p>Typical response time: 24-48 hours.</p>
+            </div>
+            <div class="zh">
+                <h3>联系我们</h3>
+                <p>电子邮箱：<a href="mailto:523939755@qq.com">523939755@qq.com</a></p>
+                <p>预计回复时间：24-48 小时内。</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 LDTech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            if (lang === 'zh') {
+                document.body.classList.add('lang-zh');
+                document.getElementById('btn-zh').classList.add('active');
+                document.getElementById('btn-en').classList.remove('active');
+            } else {
+                document.body.classList.remove('lang-zh');
+                document.getElementById('btn-en').classList.add('active');
+                document.getElementById('btn-zh').classList.remove('active');
+            }
+            localStorage.setItem('finderx_lang', lang);
+        }
+
+        // Auto-detect browser language
+        const savedLang = localStorage.getItem('finderx_lang');
+        const browserLang = navigator.language || navigator.userLanguage;
+        if (savedLang === 'zh' || (!savedLang && browserLang.startsWith('zh'))) {
+            setLang('zh');
+        } else {
+            setLang('en');
+        }
+    </script>
+</body>
+</html>

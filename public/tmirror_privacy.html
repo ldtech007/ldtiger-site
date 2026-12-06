@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMirror Privacy Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007AFF;
+            --bg-color: #f5f5f7;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-color: #1d1d1f;
+            --secondary-text: #86868b;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .lang-switch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #007AFF, #00C6FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .update-date {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0,122,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        p, li {
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .en { display: none; }
+        .zh { display: block; }
+
+        body.lang-en .zh { display: none; }
+        body.lang-en .en { display: block; }
+
+        @media (max-width: 600px) {
+            .container { margin: 20px; padding: 25px; border-radius: 20px; }
+            h1 { font-size: 1.8rem; }
+            .lang-switch { top: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body class="lang-zh">
+    <div class="container">
+        <div class="lang-switch" onclick="toggleLang()">EN / 中文</div>
+        
+        <header>
+            <h1 class="zh">隐私政策</h1>
+            <h1 class="en">Privacy Policy</h1>
+            <p class="update-date zh">最后更新日期：2026年4月28日</p>
+            <p class="update-date en">Last Updated: April 28, 2026</p>
+        </header>
+
+        <section>
+            <h2 class="zh">1. 我们收集的信息</h2>
+            <h2 class="en">1. Information We Collect</h2>
+            <p class="zh">TMirror 致力于保护您的隐私。我们<b>不收集</b>任何个人身份信息（如姓名、电话号码、电子邮件或账户信息）。我们的应用在设计上不需要您进行注册或登录。</p>
+            <p class="en">TMirror is committed to protecting your privacy. We <b>do not collect</b> any personally identifiable information (such as name, phone number, email, or account info). Our app is designed to work without registration or login.</p>
+        </section>
+
+        <section>
+            <h2 class="zh">2. 核心功能与权限</h2>
+            <h2 class="en">2. Core Features & Permissions</h2>
+            <p class="zh">为了实现屏幕投屏功能，应用需要以下权限：</p>
+            <ul class="zh">
+                <li><b>屏幕录制</b>：用于获取您的手机屏幕画面并传输至车机浏览器。</li>
+                <li><b>本地网络与 VPN</b>：用于建立本地 HTTPS 服务器环境，确保车机浏览器可以安全地访问投屏流。</li>
+            </ul>
+            <p class="en">To provide screen mirroring, the app requires the following permissions:</p>
+            <ul class="en">
+                <li><b>Screen Recording</b>: Used to capture your device's screen and transmit it to the car browser.</li>
+                <li><b>Local Network & VPN</b>: Used to establish a local HTTPS server environment, ensuring the car browser can securely access the mirroring stream.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="zh">3. 数据处理与传输</h2>
+            <h2 class="en">3. Data Processing & Transmission</h2>
+            <p class="zh">TMirror 采用<b>点对点（P2P）</b>本地传输技术。您的所有屏幕内容和音频数据仅在您的手机和车机局域网内进行传输。<b>我们绝不会将您的画面或数据上传到任何云端服务器。</b></p>
+            <p class="en">TMirror utilizes <b>Point-to-Point (P2P)</b> local transmission. All your screen content and audio data are transmitted exclusively within your phone and car's local network. <b>We never upload your images or data to any cloud servers.</b></p>
+        </section>
+
+        <section>
+            <h2 class="zh">4. 隐私安全保障</h2>
+            <h2 class="en">4. Privacy Security</h2>
+            <p class="zh">应用内置的 VPN 代理仅作为本地网络路由使用。它不具备访问外部网络或拦截无关流量的能力。所有投屏连接均经过本地 SSL 加密，确保在传输过程中的私密性。</p>
+            <p class="en">The built-in VPN proxy is used solely for local network routing. It cannot access the external internet or intercept unrelated traffic. All mirroring connections are locally SSL encrypted to ensure privacy during transmission.</p>
+        </section>
+
+        <section>
+            <h2 class="zh">5. 联系我们</h2>
+            <h2 class="en">5. Contact Us</h2>
+            <p class="zh">如果您对本隐私政策有任何疑问，请通过以下方式联系我们：523939755@qq.com</p>
+            <p class="en">If you have any questions regarding this Privacy Policy, please contact us at: 523939755@qq.com</p>
+        </section>
+
+        <footer style="margin-top: 50px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
+            <p style="color: #bbb; font-size: 0.8rem;">© 2026 LDTech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('lang-en');
+            document.body.classList.toggle('lang-zh');
+        }
+    </script>
+</body>
+</html>
