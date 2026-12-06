@@ -92,7 +92,7 @@ export const UI = {
   en: {
     brand: 'Liudahu Tech',
     companyFull: 'Liudahu Technology (Shenzhen) Co., Ltd.',
-    siteTitle: 'Liudahu Tech — Thoughtful Utilities for macOS, iOS & the Web',
+    siteTitle: 'Liudahu Tech — Thoughtful Utilities for macOS & iOS',
     siteDesc:
       'Official website of Liudahu Technology (Shenzhen) Co., Ltd. — makers of FinderX, AirPlayX, SubLive, TMirror, ShrinkKit, SnapID, StudFinder, and OneOffer.',
     nav: {
