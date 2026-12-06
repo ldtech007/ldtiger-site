@@ -1,40 +1,56 @@
 ---
 import '../styles/global.css';
+import { UI, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
 }
 
 const {
-  title = '溜达虎科技 — 专注于跨平台效率工具与智能应用研发',
-  description = '溜达虎科技（深圳）有限公司官方网站，旗下涵盖 FinderX、AirPlayX、随译 SubLive、TMirror、ShrinkKit、SnapID、StudFinder、OneOffer 等产品。',
+  lang = 'zh',
+  title,
+  description,
 } = Astro.props;
 
+const t = UI[lang];
+const pageTitle = title ?? t.siteTitle;
+const pageDesc = description ?? t.siteDesc;
+const prefix = lang === 'en' ? '/en' : '';
+
 const currentPath = Astro.url.pathname;
+const zhPath = currentPath.startsWith('/en')
+  ? (currentPath.slice(3) || '/')
+  : currentPath;
+const enPath = zhPath === '/' ? '/en/' : `/en${zhPath}`;
+const switchHref = lang === 'en' ? zhPath : enPath;
+
 const navItems = [
-  { label: '首页', href: '/' },
-  { label: '产品矩阵', href: '/products/' },
-  { label: '技术专栏', href: '/pages/3544a3/' },
-  { label: '支持与条款', href: '/support/' },
-  { label: '关于公司', href: '/about/' },
+  { label: t.nav.home, href: `${prefix}/` },
+  { label: t.nav.products, href: `${prefix}/products/` },
+  { label: t.nav.wiki, href: '/pages/3544a3/' },
+  { label: t.nav.support, href: `${prefix}/support/` },
+  { label: t.nav.about, href: `${prefix}/about/` },
 ];
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content="溜达虎科技,FinderX,AirPlayX,SubLive,TMirror,ShrinkKit,SnapID,StudFinder,OneOffer" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="keywords" content="溜达虎科技,Liudahu Tech,FinderX,AirPlayX,SubLive,TMirror,ShrinkKit,SnapID,StudFinder,OneOffer" />
     <meta name="theme-color" content="#0ea5e9" />
     <link rel="canonical" href={`https://www.ldtiger.com${currentPath}`} />
+    <link rel="alternate" hreflang="zh-CN" href={`https://www.ldtiger.com${zhPath}`} />
+    <link rel="alternate" hreflang="en" href={`https://www.ldtiger.com${enPath}`} />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={`https://www.ldtiger.com${currentPath}`} />
     <link rel="icon" href="/img/favicon.ico" />
     <script is:inline>
@@ -51,14 +67,15 @@ const navItems = [
     <!-- Navbar -->
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2.5 font-bold text-slate-900 text-lg tracking-tight shrink-0">
-          <img src="/img/logo.png" alt="溜达虎科技" class="w-8 h-8 rounded-lg object-cover" />
-          <span>溜达虎科技</span>
+        <a href={`${prefix}/`} class="flex items-center gap-2.5 font-bold text-slate-900 text-lg tracking-tight shrink-0">
+          <img src="/img/logo.png" alt={t.brand} class="w-8 h-8 rounded-lg object-cover" />
+          <span>{t.brand}</span>
         </a>
 
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
           {navItems.map((item) => {
-            const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+            const isHome = item.href === '/' || item.href === '/en/';
+            const active = isHome ? currentPath === item.href : currentPath.startsWith(item.href);
             return (
               <a
                 href={item.href}
@@ -70,17 +87,24 @@ const navItems = [
           })}
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <a
-            href="/support/"
+            href={switchHref}
+            title={t.nav.switchTitle}
+            class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-600 transition-colors"
+          >
+            {t.nav.switchLabel}
+          </a>
+          <a
+            href={`${prefix}/support/`}
             class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors"
           >
-            联系与支持
+            {t.nav.contactBtn}
           </a>
           <button
             id="mobile-menu-btn"
             type="button"
-            aria-label="打开导航菜单"
+            aria-label="Toggle Menu"
             class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,41 +134,41 @@ const navItems = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-100 text-sm">
           <div class="space-y-2.5">
             <div class="flex items-center gap-2 font-bold text-slate-900">
-              <img src="/img/logo.png" alt="溜达虎科技" class="w-6 h-6 rounded" />
-              <span>溜达虎科技（深圳）有限公司</span>
+              <img src="/img/logo.png" alt={t.brand} class="w-6 h-6 rounded" />
+              <span>{t.companyFull}</span>
             </div>
             <p class="text-slate-500 text-xs leading-relaxed">
-              专注于 macOS / iOS 效率工具、音视频无线投屏、AI 实时字幕与开发者求职辅助产品研发。
+              {t.footer.desc}
             </p>
           </div>
 
           <div class="space-y-2.5">
-            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">网站导航</div>
+            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">{t.footer.navHeading}</div>
             <div class="grid grid-cols-2 gap-y-1.5 text-xs text-slate-600">
-              <a href="/products/" class="hover:text-sky-600">产品矩阵</a>
-              <a href="/support/" class="hover:text-sky-600">支持与法律条款</a>
-              <a href="/pages/3544a3/" class="hover:text-sky-600">算法最优解专栏</a>
-              <a href="/blog/" class="hover:text-sky-600">技术文章归档</a>
-              <a href="/about/" class="hover:text-sky-600">关于公司</a>
-              <a href="https://oneoffer.vip" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600">OneOffer</a>
+              <a href={`${prefix}/products/`} class="hover:text-sky-600">{t.footer.links.products}</a>
+              <a href={`${prefix}/support/`} class="hover:text-sky-600">{t.footer.links.support}</a>
+              <a href="/pages/3544a3/" class="hover:text-sky-600">{t.footer.links.wiki}</a>
+              <a href="/blog/" class="hover:text-sky-600">{t.footer.links.blog}</a>
+              <a href={`${prefix}/about/`} class="hover:text-sky-600">{t.footer.links.about}</a>
+              <a href="https://oneoffer.vip" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600">{t.footer.links.oneoffer}</a>
             </div>
           </div>
 
           <div class="space-y-2.5">
-            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">联系与开源</div>
+            <div class="font-semibold text-slate-900 text-xs uppercase tracking-wider">{t.footer.contactHeading}</div>
             <div class="text-xs text-slate-600 space-y-1.5">
               <div>
-                支持邮箱：<a href="mailto:523939755@qq.com" class="text-sky-600 hover:underline">523939755@qq.com</a>
+                {t.footer.emailLabel}<a href="mailto:523939755@qq.com" class="text-sky-600 hover:underline">523939755@qq.com</a>
               </div>
               <div>
-                GitHub：<a href="https://github.com/ldtech007" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">github.com/ldtech007</a>
+                {t.footer.githubLabel}<a href="https://github.com/ldtech007" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">github.com/ldtech007</a>
               </div>
             </div>
           </div>
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Copyright © 2024-2026 溜达虎科技（深圳）有限公司</span>
+          <span>Copyright © 2024-2026 {t.companyFull}</span>
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-700">
             粤ICP备2026070339号
           </a>

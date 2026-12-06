@@ -1,3 +1,5 @@
+import type { Lang } from '../i18n/ui';
+
 export interface ProductLink {
   label: string;
   href: string;
@@ -19,7 +21,7 @@ export interface Product {
   legalLinks: ProductLink[];
 }
 
-export const PRODUCTS: Product[] = [
+const PRODUCTS_ZH: Product[] = [
   {
     id: 'finderx',
     name: 'FinderX',
@@ -196,3 +198,187 @@ export const PRODUCTS: Product[] = [
     legalLinks: [],
   },
 ];
+
+const PRODUCTS_EN: Product[] = [
+  {
+    id: 'finderx',
+    name: 'FinderX',
+    tagline: 'Supercharge Your Mac Finder Right-Click Menu',
+    category: 'Productivity',
+    platform: 'macOS',
+    description:
+      'Brings essential power actions directly to your macOS Finder context menu, turning multi-step file workflows into a single click.',
+    features: [
+      'Native-feel Cut & Move for files',
+      'Instant new file creation (Markdown, Python, Swift, JSON)',
+      'Open current folder in Terminal, iTerm2, or VS Code',
+      'Built-in LAN QR transfer for instant phone downloads',
+    ],
+    screenshot: '/img/finderx_screenshot.jpg',
+    primaryUrl: 'https://finderx.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/finderx-right-click-menu/id6761462916',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/finderx-privacy.html' },
+      { label: 'Support', href: '/finderx-support.html' },
+    ],
+  },
+  {
+    id: 'airplayx',
+    name: 'AirPlayX',
+    tagline: 'Ultra-Low-Latency Screen Mirroring to Any Browser',
+    category: 'Casting & Media',
+    platform: 'iOS / iPadOS',
+    description:
+      'High-performance wireless screen mirroring and media casting for iPhone and iPad — received directly in Chrome, Safari, or Edge with zero client installs.',
+    features: [
+      'Real-time iPhone & iPad screen mirroring',
+      'Wireless HD camera streaming mode',
+      'One-tap 4K photo and video casting',
+      'Zero-install browser receiver (Chrome / Safari / Edge)',
+    ],
+    screenshot: '/img/airplayx_screenshot.jpg',
+    primaryUrl: 'https://airplayx.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/airplayx-screen-mirroring/id6761013060',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/privacy-policy.html' },
+      { label: 'Terms of Service', href: '/screenmirroring_TermsOfService.html' },
+      { label: 'Support', href: '/screenmirroring_support.html' },
+    ],
+  },
+  {
+    id: 'sublive',
+    name: 'SubLive',
+    tagline: 'Real-Time Bilingual Video Subtitles & Offline Translation',
+    category: 'AI Subtitles',
+    platform: 'iOS / iPadOS',
+    description:
+      'On-device speech recognition and offline subtitle translation for watching foreign videos, livestreams, and online courses.',
+    features: [
+      'Low-latency on-device speech recognition',
+      'Real-time bilingual subtitle translation',
+      'Picture-in-Picture & floating overlay support',
+    ],
+    screenshot: '/img/sublive_screenshot.jpg',
+    primaryUrl: 'https://sublive.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/id6836255871',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/subtitle_privacy-policy.html' },
+      { label: 'Terms of Service', href: '/subtitle_terms-of-service.html' },
+    ],
+  },
+  {
+    id: 'tmirror',
+    name: 'TMirror',
+    tagline: 'Wireless Screen Mirroring for Tesla In-Car Browser',
+    category: 'In-Car Casting',
+    platform: 'iOS / iPadOS',
+    description:
+      'Mirror your iPhone or iPad screen straight to your Tesla center display browser over Personal Hotspot — no extra hardware dongles required.',
+    features: [
+      'Works directly in the built-in Tesla browser',
+      'Low-latency streaming over Personal Hotspot',
+      'Zero external hardware or adapters needed',
+    ],
+    screenshot: '/img/tmirror_screenshot.jpg',
+    primaryUrl: 'https://tmirror.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/id6764506782',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/tmirror_privacy.html' },
+      { label: 'Terms of Service', href: '/tmirror_terms.html' },
+    ],
+  },
+  {
+    id: 'shrinkkit',
+    name: 'ShrinkKit',
+    tagline: 'On-Device Video & Photo Compressor for iPhone',
+    category: 'Media Utility',
+    platform: 'iOS',
+    description:
+      'Reclaim gigabytes of iPhone storage by compressing large videos and photos locally on your device — fast, crisp, and private.',
+    features: [
+      'High-efficiency video compression',
+      'Batch photo compression & storage cleanup',
+      '100% on-device processing for privacy',
+    ],
+    screenshot: '/img/shrinkkit_screenshot.jpg',
+    primaryUrl: 'https://shrinkkit.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/id6839039627',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/shrinkkit_privacy-policy.html' },
+      { label: 'Support', href: '/shrinkkit_support.html' },
+    ],
+  },
+  {
+    id: 'snapid',
+    name: 'SnapID',
+    tagline: 'Passport & ID Photo Studio on iPhone',
+    category: 'Photo Studio',
+    platform: 'iOS',
+    description:
+      'Create compliant passport, visa, and ID photos in seconds with AI background removal and official global size templates — processed locally.',
+    features: [
+      'AI portrait cutout & compliant background colors',
+      'Global passport, visa & ID size presets',
+      'Private on-device processing with no uploads',
+    ],
+    screenshot: '/img/snapid_screenshot.jpg',
+    primaryUrl: 'https://snapid.ldtiger.com/',
+    primaryLabel: 'Visit Product Site',
+    appStoreUrl: 'https://apps.apple.com/us/app/id6838270628',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/snapid_privacy-policy.html' },
+      { label: 'Terms of Service', href: '/snapid_terms-of-service.html' },
+    ],
+  },
+  {
+    id: 'studfinder',
+    name: 'StudFinder',
+    tagline: 'Magnetometer, Spirit Level & Pocket Measurement Toolkit',
+    category: 'Utility Toolkit',
+    platform: 'iOS',
+    description:
+      'An all-in-one DIY measurement toolkit combining magnetic metal detection, spirit level, screen ruler, protractor, and watermarked camera.',
+    features: [
+      'Precision magnetic field metal detection',
+      'Spirit level & angle protractor',
+      'On-screen ruler & field-note camera',
+    ],
+    screenshot: '/img/studfinder_screenshot.jpg',
+    primaryUrl: 'https://apps.apple.com/us/app/id6832561749',
+    primaryLabel: 'View on App Store',
+    appStoreUrl: 'https://apps.apple.com/us/app/id6832561749',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/studfinder_privacy-policy.html' },
+      { label: 'Terms of Service', href: '/studfinder_terms-of-service.html' },
+    ],
+  },
+  {
+    id: 'oneoffer',
+    name: 'OneOffer',
+    tagline: 'Campus Interview Prep & Experience Tracker',
+    category: 'Career Tools',
+    platform: 'Web',
+    description:
+      'A structured interview question and experience tracker built for software engineering candidates, paired with our algorithm solutions archive.',
+    features: [
+      'Structured interview experience notes',
+      'Filter by company, role & topic',
+      'Linked with 101 LeetCode Hot 100 / Blind 75 guides',
+    ],
+    screenshot: '/img/oneoffer_screenshot.jpg',
+    primaryUrl: 'https://oneoffer.vip',
+    primaryLabel: 'Visit OneOffer',
+    legalLinks: [],
+  },
+];
+
+export function getProducts(lang: Lang): Product[] {
+  return lang === 'en' ? PRODUCTS_EN : PRODUCTS_ZH;
+}
+
+export const PRODUCTS = PRODUCTS_ZH;

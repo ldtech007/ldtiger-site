@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+
+<Layout lang={lang} title={t.about.pageTitle}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-3xl font-bold text-slate-900 tracking-tight">{t.about.title}</h1>
+      <p class="text-base text-slate-600 leading-relaxed">{t.about.intro}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-sky-600">{t.about.stat1Num}</div>
+        <div class="text-xs text-slate-500 mt-1">{t.about.stat1Label}</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-sky-600">{t.about.stat2Num}</div>
+        <div class="text-xs text-slate-500 mt-1">{t.about.stat2Label}</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-sm font-bold text-slate-900 pt-1.5">{t.about.stat3Num}</div>
+        <div class="text-xs text-slate-500 mt-1.5">{t.about.stat3Label}</div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-lg font-semibold text-slate-900">{t.about.focusTitle}</h2>
+      <ul class="space-y-2 list-disc list-inside">
+        {t.about.focusItems.map((item) => (
+          <li>
+            <strong>{item.strong}</strong>{item.rest}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

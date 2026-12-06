@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getProducts } from '../data/products';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const appsWithLegal = getProducts(lang).filter((p) => p.legalLinks.length > 0);
+---
+
+<Layout lang={lang} title={t.support.pageTitle}>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl font-bold text-slate-900 tracking-tight">{t.support.title}</h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">{t.support.subtitle}</p>
+    </div>
+
+    <!-- Legal & Support Directory -->
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+        <h2 class="text-base font-semibold text-slate-900">{t.support.listHeading}</h2>
+      </div>
+      <div class="divide-y divide-slate-100">
+        {appsWithLegal.map((app) => (
+          <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">{app.name}</div>
+              <div class="text-xs text-slate-500">{app.platform} · {app.tagline}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              {app.legalLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:border-sky-400 hover:text-sky-700 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contact Card -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-semibold text-slate-900">{t.support.contactTitle}</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">{t.support.contactDesc}</p>
+        <div class="pt-1 text-sm">
+          {t.support.emailPrefix}<a href="mailto:523939755@qq.com" class="font-mono text-sky-600 hover:underline">523939755@qq.com</a>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2.5">
+        <h2 class="text-base font-semibold text-slate-900">{t.support.communityTitle}</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">{t.support.communityDesc}</p>
+        <div class="pt-1 text-sm">
+          {t.support.githubPrefix}<a href="https://github.com/ldtech007" target="_blank" rel="noopener noreferrer" class="font-mono text-sky-600 hover:underline">github.com/ldtech007</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
