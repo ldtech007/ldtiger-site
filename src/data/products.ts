@@ -188,20 +188,4 @@ export const PRODUCTS: Product[] = [
     primaryLabel: '访问 OneOffer',
     legalLinks: [],
   },
-  {
-    id: 'lumamirror',
-    name: 'Luma Mirror',
-    tagline: '轻量化无线屏幕镜像工具',
-    category: '音视频投屏',
-    platform: 'iOS',
-    description:
-      '专注简洁稳定的无线屏幕镜像工具，提供流畅的跨屏展示体验。',
-    features: ['一键无线屏幕镜像', '低延迟稳定传输'],
-    primaryUrl: '/mirror_privacy-policy.html',
-    primaryLabel: '查看隐私政策',
-    legalLinks: [
-      { label: '隐私政策', href: '/mirror_privacy-policy.html' },
-      { label: '服务条款', href: '/mirror_terms-of-service.html' },
-    ],
-  },
 ];
